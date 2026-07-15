@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sihan Gunathilake | Data & BI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ===================== TOKENS ===================== */
+:root {
+  --bg-base:       #05070F;
+  --bg-surface:    #0C0F1D;
+  --bg-card:       #111628;
+  --bg-glass:      rgba(17,22,40,0.8);
+  --accent:        #00FFC8;
+  --accent-dim:    rgba(0,255,200,0.12);
+  --accent-glow:   0 0 28px rgba(0,255,200,0.55);
+  --violet:        #BF3FFF;
+  --violet-dim:    rgba(191,63,255,0.14);
+  --orange:        #FF6B2B;
+  --orange-dim:    rgba(255,107,43,0.13);
+  --green:         #00FFC8;
+  --text-primary:  #F0F4FF;
+  --text-secondary:#8B9DC3;
+  --text-muted:    #3D4F72;
+  --border:        rgba(255,255,255,0.06);
+  --border-accent: rgba(0,255,200,0.35);
+  --radius:        12px;
+  --radius-lg:     20px;
+  --font-display:  'Syne', sans-serif;
+  --font-body:     'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; border-radius: var(--radius); display: block; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 3px; }
+
+/* ===================== NAV ===================== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(10,14,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: box-shadow 0.3s;
+}
+#navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.5); }
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--text-primary); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--font-mono); font-size: 0.8rem;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--violet) 100%);
+  color: var(--bg-base) !important;
+  border-bottom: none !important;
+  padding: 6px 18px !important;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: 0 0 16px rgba(0,255,200,0.3);
+}
+
+/* ===================== SECTIONS ===================== */
+.section {
+  min-height: 100vh;
+  padding: 100px 5% 80px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem; font-weight: 500;
+  color: var(--accent); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-bottom: 12px;
+  text-shadow: 0 0 14px rgba(0,255,200,0.5);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800; line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.section-divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--violet), var(--orange));
+  border-radius: 2px; margin-bottom: 3rem;
+  box-shadow: 0 0 12px rgba(0,255,200,0.4);
+}
+
+/* ===================== HERO ===================== */
+#intro {
+  display: flex; align-items: center;
+  padding-top: 64px;
+  background: radial-gradient(ellipse at 25% 55%, rgba(0,255,200,0.10) 0%, transparent 55%),
+              radial-gradient(ellipse at 80% 15%, rgba(191,63,255,0.13) 0%, transparent 50%),
+              radial-gradient(ellipse at 60% 90%, rgba(255,107,43,0.07) 0%, transparent 45%);
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,255,200,0.08); border: 1px solid rgba(0,255,200,0.4);
+  border-radius: 50px; padding: 6px 16px;
+  font-family: var(--font-mono); font-size: 0.75rem;
+  color: var(--accent); margin-bottom: 1.5rem;
+}
+.hero-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.03em; margin-bottom: 0.5rem;
+}
+.hero-name .highlight { color: var(--accent); }
+.hero-title {
+  font-family: var(--font-mono); font-size: 1.1rem;
+  color: var(--violet); margin-bottom: 1.5rem;
+  text-shadow: 0 0 20px rgba(191,63,255,0.5);
+}
+.hero-desc { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; max-width: 480px; margin-bottom: 2rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 8px;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; transition: all 0.25s; border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #00C896 40%, var(--violet) 100%);
+  color: var(--bg-base);
+  box-shadow: 0 4px 24px rgba(0,255,200,0.45);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(0,255,200,0.55); }
+.btn-outline {
+  background: transparent; color: var(--text-primary);
+  border: 1px solid var(--border-accent);
+}
+.btn-outline:hover { background: var(--accent-dim); color: var(--accent); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 2.5rem;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.stat { text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent); text-shadow: 0 0 16px rgba(0,255,200,0.5); }
+.stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Hero visual side */
+.hero-visual {
+  display: flex; flex-direction: column; gap: 1rem; align-items: center;
+}
+.hero-avatar-wrap {
+  position: relative; width: 220px; height: 220px; margin-bottom: 1rem;
+}
+.hero-avatar {
+  width: 220px; height: 220px; border-radius: 50%;
+  background: linear-gradient(135deg, #111628, #0C0F1D);
+  border: 3px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(0,255,200,0.5), 0 0 80px rgba(191,63,255,0.2);
+  font-size: 5rem;
+  overflow: hidden;
+}
+.avatar-ring {
+  position: absolute; inset: -8px; border-radius: 50%;
+  border: 2px dashed rgba(0,212,255,0.25);
+  animation: spin 20s linear infinite;
+}
+.skill-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip {
+  padding: 5px 14px; border-radius: 50px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.chip-accent { border-color: var(--border-accent); color: var(--accent); background: var(--accent-dim); }
+.chip-violet { border-color: rgba(191,63,255,0.45); color: #D580FF; background: rgba(191,63,255,0.1); }
+.chip-green { border-color: rgba(16,185,129,0.4); color: var(--green); background: rgba(16,185,129,0.1); }
+
+/* scanline overlay */
+.hero-bg-grid {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,255,200,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,200,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+}
+.hero-grid, .hero-content { position: relative; z-index: 1; }
+
+/* ===================== EXPERIENCE ===================== */
+#experience { background: var(--bg-base); }
+.timeline { position: relative; max-width: 900px; }
+.timeline::before {
+  content: ''; position: absolute; left: 120px; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(180deg, var(--accent), var(--violet), transparent);
+}
+.timeline-item { display: flex; gap: 2rem; margin-bottom: 3rem; position: relative; }
+.timeline-date {
+  flex-shrink: 0; width: 100px; text-align: right;
+  font-family: var(--font-mono); font-size: 0.75rem;
+  color: var(--text-muted); padding-top: 18px;
+  line-height: 1.4;
+}
+.timeline-dot {
+  flex-shrink: 0; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--accent);
+  margin-top: 22px; margin-left: 14px; margin-right: 14px;
+  box-shadow: 0 0 16px var(--accent), 0 0 32px rgba(0,255,200,0.35);
+  position: relative; z-index: 2;
+}
+.timeline-card {
+  flex: 1;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.timeline-card:hover { border-color: var(--accent); transform: translateX(4px); box-shadow: 0 0 20px rgba(0,255,200,0.1); }
+.exp-role { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.exp-company { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 8px; text-shadow: 0 0 12px rgba(0,255,200,0.4); }
+.exp-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+.exp-tag {
+  font-family: var(--font-mono); font-size: 0.68rem; padding: 3px 10px;
+  border-radius: 4px; background: rgba(0,255,200,0.08); color: var(--accent);
+  border: 1px solid rgba(0,255,200,0.35);
+}
+
+/* ===================== EDUCATION ===================== */
+#education { background: linear-gradient(180deg, var(--bg-base) 0%, #080B18 100%); }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.edu-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2rem;
+  transition: all 0.25s; position: relative; overflow: hidden;
+}
+.edu-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--violet), var(--orange));
+  opacity: 0; transition: opacity 0.25s;
+}
+.edu-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(0,255,200,0.08); }
+.edu-card:hover::before { opacity: 1; }
+.edu-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1rem;
+  background: rgba(0,255,200,0.08); border: 1px solid rgba(0,255,200,0.35);
+  box-shadow: 0 0 12px rgba(0,255,200,0.15);
+}
+.edu-type {
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;
+}
+.edu-degree { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.edu-institution { color: var(--text-secondary); font-size: 0.9rem; }
+.edu-year { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; }
+.cert-tag {
+  display: inline-block; margin-top: 10px;
+  background: rgba(191,63,255,0.12); border: 1px solid rgba(191,63,255,0.45);
+  color: #D580FF; font-family: var(--font-mono); font-size: 0.68rem;
+  padding: 3px 10px; border-radius: 4px;
+  box-shadow: 0 0 8px rgba(191,63,255,0.2);
+}
+
+/* ===================== PROJECTS ===================== */
+#projects { background: var(--bg-base); }
+.main-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; overflow-x: auto; }
+.main-tab {
+  padding: 12px 24px; font-family: var(--font-mono); font-size: 0.82rem;
+  color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none;
+}
+.main-tab:hover { color: var(--text-primary); }
+.main-tab.active { color: var(--accent); border-bottom-color: var(--accent); text-shadow: 0 0 10px rgba(0,255,200,0.5); }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+.sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+.sub-tab {
+  padding: 8px 18px; border-radius: 50px;
+  font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--text-secondary); cursor: pointer;
+  border: 1px solid var(--border); background: var(--bg-card);
+  transition: all 0.2s;
+}
+.sub-tab:hover { color: var(--text-primary); border-color: rgba(255,255,255,0.15); }
+.sub-tab.active { color: var(--accent); border-color: rgba(0,255,200,0.5); background: rgba(0,255,200,0.08); box-shadow: 0 0 12px rgba(0,255,200,0.15); }
+
+.sub-content { display: none; }
+.sub-content.active { display: block; animation: fadeIn 0.25s ease; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+.project-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: all 0.3s;
+}
+.project-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.5), 0 0 24px rgba(0,255,200,0.12); }
+.project-screenshot {
+  width: 100%; height: 200px; object-fit: cover; display: block;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-card) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; color: var(--text-muted);
+}
+.project-body { padding: 1.5rem; }
+.project-category {
+  font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px;
+}
+.project-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.project-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem; }
+.project-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+.tool-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; padding: 3px 8px;
+  border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.project-screenshots { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.project-screenshots img {
+  width: 100px; height: 70px; object-fit: cover; border-radius: 6px; flex-shrink: 0;
+  border: 1px solid var(--border); cursor: pointer; transition: border-color 0.2s;
+}
+.project-screenshots img:hover { border-color: var(--accent); }
+
+/* Power BI Embed */
+.pbi-embed-wrap {
+  background: var(--bg-card); border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg); overflow: hidden; margin-top: 2rem;
+}
+.pbi-embed-header {
+  padding: 1rem 1.5rem; background: rgba(0,212,255,0.05);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.pbi-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent), 0 0 20px rgba(0,255,200,0.4); }
+.pbi-label { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.pbi-iframe-wrap { width: 100%; height: 600px; background: var(--bg-surface); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
+.pbi-placeholder-icon { font-size: 4rem; }
+.pbi-placeholder-text { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+.pbi-embed-note { padding: 0.75rem 1.5rem; font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+/* Power BI project cards styling */
+.pbi-project { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; }
+.pbi-project:hover { border-color: var(--border-accent); }
+.pbi-project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.embed-btn {
+  padding: 8px 18px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent) 0%, #00C896 50%, var(--violet) 100%);
+  color: var(--bg-base); font-weight: 700; font-size: 0.8rem;
+  cursor: pointer; border: none; flex-shrink: 0; transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(0,255,200,0.35);
+}
+.embed-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,255,200,0.55); }
+
+/* ===================== CONTACT ===================== */
+#contact { background: radial-gradient(ellipse at 50% 100%, rgba(191,63,255,0.12) 0%, rgba(255,107,43,0.05) 40%, transparent 65%); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1100px; }
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem;
+  transition: all 0.2s;
+}
+.contact-item:hover { border-color: var(--accent); transform: translateX(4px); box-shadow: 0 0 16px rgba(0,255,200,0.08); }
+.contact-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--accent-dim); border: 1px solid var(--border-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.contact-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+.contact-value { font-weight: 500; font-size: 0.95rem; }
+.contact-value a:hover { color: var(--accent); }
+
+.contact-form { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; }
+.form-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.form-input {
+  width: 100%; padding: 12px 16px;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text-primary);
+  font-family: var(--font-body); font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--border-accent); box-shadow: 0 0 0 3px rgba(0,212,255,0.08); }
+textarea.form-input { resize: vertical; min-height: 120px; }
+.form-submit {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--accent) 0%, #00C896 40%, var(--violet) 100%);
+  color: var(--bg-base); font-family: var(--font-body);
+  font-weight: 700; font-size: 0.95rem;
+  border: none; border-radius: 8px; cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(0,255,200,0.3);
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,255,200,0.5); }
+
+/* ===================== MODAL ===================== */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-box {
+  background: var(--bg-card); border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg); max-width: 90vw; max-height: 90vh;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.modal-img { max-width: 100%; max-height: 80vh; object-fit: contain; }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: rgba(0,0,0,0.7); color: white; border: none;
+  width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem;
+  cursor: pointer; z-index: 10000;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--bg-surface); border-top: 1px solid var(--border);
+  padding: 2rem 5%; text-align: center;
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);
+}
+footer span { color: var(--accent); }
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes pulse { 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.5; transform:scale(0.8); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes typewriter { from { width: 0; } to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+.typing-wrap { overflow: hidden; display: inline-block; }
+.typing-text {
+  font-family: var(--font-mono); color: var(--violet);
+  white-space: nowrap; overflow: hidden;
+  border-right: 2px solid var(--violet);
+  animation: typewriter 2.5s steps(30) 0.5s both, blink 0.8s infinite;
+  text-shadow: 0 0 16px rgba(191,63,255,0.6);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .timeline::before { left: 20px; }
+  .timeline-date { display: none; }
+  .nav-links { display: none; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .section { padding: 80px 5% 60px; }
+}
+
+/* ===================== MISC ===================== */
+.highlight-accent { color: var(--accent); }
+.highlight-violet { color: #A78BFA; }
+
+/* screenshot placeholder cards */
+.screenshot-placeholder {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, #1A2235, #0D1322);
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; color: var(--text-muted); font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
+.screenshot-placeholder .ph-icon { font-size: 2.5rem; }
+</style>
+<!-- ----- Email Config --------------->
+ <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function() {
+    emailjs.init("683G0sGpiarJ491A1"); // paste your EmailJS Public Key here
+  })();
+</script>
+
+
+
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-logo">SM<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ========== HERO / INTRO ========== -->
+<section id="intro" class="section">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">Open to new opportunities</div>
+      <h1 class="hero-name">Sihan<br/><span class="highlight">Gunathilake</span></h1>
+      <div class="hero-title">
+        <span class="typing-wrap"><span class="typing-text">Lead Data Analyst &amp; BI Developer</span></span>
+      </div>
+      <p class="hero-desc">
+        Transforming complex data into clear, actionable insights through interactive dashboards,
+        advanced SQL analysis, and compelling visual storytelling. 8+ years turning raw numbers into business decisions.
+        Delivering Insights & Secure Data Solutions for Long-Term Clients
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Exp</div></div>
+        <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Projects</div></div>
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Tools</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Certifications</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar"><img src="profile.jpg" alt="Sihan Gunathilake"/></div>
+        <div class="avatar-ring"></div>
+      </div>
+      <div class="skill-chips">
+        <span class="chip chip-accent">Power BI</span>
+        <span class="chip chip-violet">SQL</span>
+        <span class="chip chip-green">Crystal Reports</span>
+        <span class="chip chip-violet">DAX</span>
+        <span class="chip chip-accent">Python</span>
+        <span class="chip chip-green">Excel</span>
+        <span class="chip chip-accent">Data Modeling</span>
+        <span class="chip chip-violet">ETL</span>
+         <span class="chip chip-accent">SAP Business One</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPERIENCE ========== -->
+<section id="experience" class="section">
+  <div class="section-label">Career Timeline</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="section-divider"></div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">January 2026 — Present</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="exp-role">Lead Data Analyst — Analytics Department</div>
+        <div class="exp-company">Pristine Solutions Pvt Ltd, Colombo, Sri Lanka</div>
+        <ul class="exp-desc" style="padding-left: 1.1rem; margin-top: 0.5rem;">
+          <li>Lead and manage the analytics team to achieve company targets by providing necessary leadership and guidance.</li>
+          <li>Gather BI requirements from clients, design dashboard wireframes, and manage the full project lifecycle from quotation to payment collection.</li>
+          <li>Develop complex SQL views and stored procedures to meet client requirements.</li>
+          <li>Architect and oversee enterprise-level Power BI solutions for SAP Business One clients across Pharmaceutical, Manufacturing, and Real Estate sectors, ensuring scalability, security, and performance.</li>
+          <li>Provide Power BI technical support to clients to ensure error-free and streamlined dashboards.</li>
+          <li>Handle Level 3 escalation support for critical SQL and SAP HANA issues, ensuring smooth and uninterrupted client service.</li>
+          <li>Research and introduce the latest AI solutions to enhance dashboards and educate the team on emerging technologies.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Team Management</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">SQL</span>
+          <span class="exp-tag">Power Query</span>
+          <span class="exp-tag">DAX</span>
+          <span class="exp-tag">SAP HANA</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="timeline-item">
+      <div class="timeline-date">October 2022 – December 2025 </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="exp-role">Senior Data Analyst — Analytics Department </div>
+        <div class="exp-company">Pristine Solutions Pvt Ltd, Colombo, Sri Lanka</div>
+        <ul class="exp-desc" style="padding-left: 1.1rem; margin-top: 0.5rem;">
+          <li>Founding member of the Analytics Department established SOPs, KPIs, team structures, and revenue
+              generating analytics frameworks adopted company-wide. </li>
+          <li>Managed and mentored a 3-member analytics team, growing members from intern to data analyst level. </li>
+          <li>Architected and delivered end to end Power BI solutions for SAP Business One clients across 
+              Pharmaceutical, Manufacturing, and Real Estate sectors, enabling data driven decision-making.</li>
+          <li>Designed and deployed advanced dashboards using SAP HANA, MS SQL, and SAP Crystal Reports, 
+              delivering real time insights aligned to client business objectives. </li>
+          <li>Integrated BI ecosystems with Jira and ClickUp via APIs, boosting cross departmental productivity by 50% 
+              across HR, Finance, and Account Management. </li>
+          <li>Collaborated with C-level stakeholders to define analytics requirements and translate business needs into 
+              scalable technical solutions with measurable outcomes. </li>
+          <li>Delivered training programs for clients and internal staff on Power BI, SAP Crystal Reports, and SQL. </li>
+        </ul>
+        <div class="exp-tags">
+           <span class="exp-tag">Team Development</span>
+          <span class="exp-tag">Team Management</span>
+           <span class="exp-tag">Clickup,Jira</span>
+          <span class="exp-tag">Power BI</span>
+          <span class="exp-tag">SQL</span>
+          <span class="exp-tag">Power Query</span>
+          <span class="exp-tag">DAX</span>
+          <span class="exp-tag">SAP HANA</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="timeline-item">
+      <div class="timeline-date">December 2020 – October 2022 </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="exp-role">Associate Data Analyst / Business Solutions Specialist </div>
+        <div class="exp-company">Pristine Solutions Pvt Ltd, Colombo, Sri Lanka</div>
+        <ul class="exp-desc" style="padding-left: 1.1rem; margin-top: 0.5rem;">
+          <li>Designed and delivered management reports using SAP Crystal Reports, MS SQL, and SAP HANA, 
+              supporting data driven planning and operational decision-making. </li>
+          <li>Developed predictive and descriptive data insights using SAP Pervasive Analytics to support executive-level 
+              strategic planning. </li>
+          <li>Engineered automated SAP Business One workflows using custom SQL queries, streamlining approval 
+              processes and reducing manual intervention significantly. </li>
+          <li>Optimized complex SQL scripts to improve reporting performance, reducing query execution time and 
+              enhancing dashboard responsiveness. </li>
+          <li>Led internal training sessions on SQL and Crystal Reports, improving analytical proficiency across 
+              implementation and support teams. </li>
+
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">SAP Business One</span>
+           <span class="exp-tag">SAP Crystal Reports</span>
+           <span class="exp-tag">PowerBI</span>
+          <span class="exp-tag">SQL</span>
+           <span class="exp-tag">Excel</span>
+          <span class="exp-tag">Power Query</span>
+          <span class="exp-tag">DAX</span>
+          <span class="exp-tag">SAP HANA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+      <div class="timeline-item">
+      <div class="timeline-date">September 2018 – December 2020  </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="exp-role">Business Solutions Executive — Implementations & L&D  </div>
+        <div class="exp-company">Pristine Solutions Pvt Ltd, Colombo, Sri Lanka</div>
+        <ul class="exp-desc" style="padding-left: 1.1rem; margin-top: 0.5rem;">
+          <li>Developed automated management reports and customized print layouts using SAP Crystal Reports, 
+              reducing manual reporting effort.  </li>
+          <li>Conducted client requirement analysis and business process mapping to ensure ERP implementations 
+              aligned with operational needs and long-term goals.  </li>
+          <li>Facilitated end to end data migration projects using SAP Data Transfer Workbench, including master data 
+              preparation, opening balance configuration, and record validation.  </li>
+          <li>Produced business blueprints, process documentation, and implementation playbooks to accelerate project 
+              delivery and ensure smooth knowledge transfer. </li>
+          <li>Delivered end user training and post-go-live support, ensuring high adoption rates and client satisfaction 
+              across multiple SAP Business One deployments.  </li>
+
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">SAP Business One</span>
+           <span class="exp-tag">SAP Crystal Reports</span>
+          <span class="exp-tag">SQL</span>
+           <span class="exp-tag">Excel</span>
+          <span class="exp-tag">Power Query</span>
+          <span class="exp-tag">SAP HANA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+        <div class="timeline-item">
+      <div class="timeline-date">April 2013 – August 2018 </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="exp-role">IT Assistant — MIS Department   </div>
+        <div class="exp-company">Maskeliya Plantations PLC (RPC Group) | Colombo, Sri Lanka</div>
+        <ul class="exp-desc" style="padding-left: 1.1rem; margin-top: 0.5rem;">
+          <li>Produced daily, weekly, and monthly crop performance reports, providing senior management with timely 
+              and accurate data to support strategic agricultural and financial decisions.  </li>
+          <li>Developed estate expenditure reports to help management monitor costs against budget and identify 
+              opportunities to improve profitability. </li>
+          <li>Managed and maintained MIS databases and reporting systems, ensuring data integrity and consistent 
+              availability for operational reporting needs.  </li>
+          <li>Supported financial reporting cycles and year-end account preparations, ensuring data accuracy, 
+              compliance, and timely submission of financial records.  </li>
+    </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Financial Reporting</span>
+           <span class="exp-tag">Crop Reporting</span>
+          <span class="exp-tag">SQL</span>
+           <span class="exp-tag">Excel</span>
+          <span class="exp-tag">Power Query</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EDUCATION ========== -->
+<section id="education" class="section">
+  <div class="section-label">Learning Journey</div>
+  <h2 class="section-title">Academic &amp; Professional Education</h2>
+  <div class="section-divider"></div>
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <div class="edu-icon"><img src="UCD.jpg" alt="Sihan Gunathilake"/></div>  
+      <div class="edu-type">Academic</div>
+      <div class="edu-degree">BSc (Hons) Management Information Systems</div>
+      <div class="edu-institution">University College Dublin, Ireland </div>
+      <div class="edu-year">2014 – 2018 &nbsp;|&nbsp; Second Class Honors </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><img src="CB.jpg" alt="Sihan Gunathilake"/></div> 
+      <div class="edu-type">Professional Certification</div>
+      <div class="edu-degree">Power BI Data Analytics Certificate</div>
+      <div class="edu-institution">Codebasics</div>
+      <div class="edu-year">Issued June 2024</div>
+    
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><img src="UOM.jpg" alt="Sihan Gunathilake"/></div> 
+      <div class="edu-type">Professional Certification</div>
+      <div class="edu-degree">Python for Beginners</div>
+      <div class="edu-institution">University of Moratuwa, Sri Lanka </div>
+      <div class="edu-year">Issued November 2023</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><img src="Google.jpeg" alt="Sihan Gunathilake"/></div>
+      <div class="edu-type">Professional Certification</div>
+      <div class="edu-degree">Google Data Analytics Professional Certificate</div>
+      <div class="edu-institution">Google</div>
+      <div class="edu-year">In Progress</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon"><img src="Mic.JPEG" alt="Sihan Gunathilake"/></div>
+      <div class="edu-type">Professional Certification</div>
+      <div class="edu-degree">Microsoft Certified: Power BI Data Analyst Associate</div>
+      <div class="edu-institution">Microsoft</div>
+      <div class="edu-year">In Progress </div>
+    </div>
+    </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects" class="section">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="section-divider"></div>
+
+  <!-- Main Tabs -->
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="showMain('all')">🗂 All Projects</button>
+    <button class="main-tab" onclick="showMain('powerbi')">📊 Power BI</button>
+    <button class="main-tab" onclick="showMain('sql')">🗃 SQL</button>
+    <button class="main-tab" onclick="showMain('crystal')">🔷 Crystal Reports</button>
+    <button class="main-tab" onclick="showMain('problem')">🧩 Problem Solving</button>
+    <button class="main-tab" onclick="showMain('management')">📋 Management</button>
+  </div>
+
+  <!-- ---- ALL ---- -->
+  <div id="tab-all" class="tab-content active">
+    <p style="color:var(--text-secondary); margin-bottom:2rem;">Browse all projects or select a category tab above to filter by skill.</p>
+    <div class="projects-grid">
+      <!-- Sample all-tab cards -->
+      <div class="project-card">
+        <div class="screenshot-placeholder"><div class="ph-icon">📊</div>Sales Dashboard — Power BI</div>
+        <div class="project-body">
+          <div class="project-category">Power BI</div>
+          <div class="project-name">National Sales Performance Dashboard</div>
+          <div class="project-desc">Interactive multi-page dashboard tracking KPIs across 12 regions with drill-through and dynamic filters.</div>
+          <div class="project-tools"><span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">SQL Server</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="screenshot-placeholder"><div class="ph-icon">🗃️</div>SQL Optimization</div>
+        <div class="project-body">
+          <div class="project-category">SQL</div>
+          <div class="project-name">Inventory Query Optimization</div>
+          <div class="project-desc">Rewrote 15 legacy stored procedures reducing average execution time from 8s to 0.4s using index strategies.</div>
+          <div class="project-tools"><span class="tool-tag">SQL Server</span><span class="tool-tag">T-SQL</span><span class="tool-tag">Execution Plans</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="screenshot-placeholder"><div class="ph-icon">🔷</div>Crystal Report</div>
+        <div class="project-body">
+          <div class="project-category">Crystal Reports</div>
+          <div class="project-name">Finance Month-End Package</div>
+          <div class="project-desc">Automated 20-page monthly finance report with conditional formatting, sub-reports, and dynamic parameters.</div>
+          <div class="project-tools"><span class="tool-tag">Crystal Reports</span><span class="tool-tag">SQL</span><span class="tool-tag">VB Formula</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- POWER BI ---- -->
+  <div id="tab-powerbi" class="tab-content">
+    <!-- Sub tabs -->
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('powerbi','sales')">Sales Analytics</button>
+      <button class="sub-tab" onclick="showSub('powerbi','hr')">HR Analytics</button>
+      <button class="sub-tab" onclick="showSub('powerbi','finance')">Finance</button>
+    </div>
+
+    <!-- Sales -->
+    <div id="sub-powerbi-sales" class="sub-content active">
+      <div class="pbi-project">
+        <div class="pbi-project-header">
+          <div>
+            <div class="project-category">Power BI · Sales Analytics</div>
+            <div class="project-name" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:8px;">National Sales Performance Dashboard</div>
+            <div class="project-desc">Comprehensive multi-page sales dashboard with regional drill-through, YoY comparisons, top-N product analysis, and dynamic slicers. Reduced monthly reporting time from 3 days to 30 minutes.</div>
+            <div class="project-tools">
+              <span class="tool-tag">Power BI Desktop</span><span class="tool-tag">DAX</span>
+              <span class="tool-tag">SQL Server</span><span class="tool-tag">Power Query</span><span class="tool-tag">Row-Level Security</span>
+            </div>
+          </div>
+          <button class="embed-btn" onclick="toggleEmbed('embed-sales')">▶ View Dashboard</button>
+        </div>
+        <div id="embed-sales" style="display:none;">
+          <div class="pbi-embed-wrap" style="margin-top:1rem;">
+            <div class="pbi-embed-header"><div class="pbi-dot"></div><span class="pbi-label">Power BI Embedded — Sales Dashboard</span></div>
+            <div class="pbi-iframe-wrap">
+              <!-- REPLACE src with your actual Power BI embed URL -->
+               <iframe src="https://app.powerbi.com/view?r=eyJrIjoiZTdiZWMyZjYtODdiNS00OTU5LThjOTEtYmRhZjhiNTYzZWMxIiwidCI6ImFkZjFiMWZmLTRkMmUtNGIxMi04OGYyLThiNWRhNjhkNmZjNiIsImMiOjEwfQ%3D%3D" width="100%" height="100%" frameborder="0" allowfullscreen></iframe> 
+               
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        <div class="project-screenshots" style="margin-top:1rem;">
+          <div style="width:100px;height:70px;border-radius:6px;background:linear-gradient(135deg,#1A2235,#0D1322);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-muted);flex-shrink:0;">📸</div>
+          <div style="width:100px;height:70px;border-radius:6px;background:linear-gradient(135deg,#1A2235,#0D1322);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-muted);flex-shrink:0;">📸</div>
+          <div style="width:100px;height:70px;border-radius:6px;background:linear-gradient(135deg,#1A2235,#0D1322);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-muted);flex-shrink:0;">📸</div>
+        </div>
+      </div>
+
+      <div class="pbi-project">
+        <div class="pbi-project-header">
+          <div>
+            <div class="project-category">Power BI · Sales Analytics</div>
+            <div class="project-name" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:8px;">Customer Segmentation &amp; RFM Analysis</div>
+            <div class="project-desc">RFM (Recency, Frequency, Monetary) customer segmentation model built in Power BI with calculated DAX tables. Identified top 20% of customers contributing 65% of revenue.</div>
+            <div class="project-tools">
+              <span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">RFM Modeling</span><span class="tool-tag">Excel Source</span>
+            </div>
+          </div>
+          <button class="embed-btn" onclick="toggleEmbed('embed-rfm')">▶ View Dashboard</button>
+        </div>
+        <div id="embed-rfm" style="display:none;">
+          <div class="pbi-embed-wrap" style="margin-top:1rem;">
+            <div class="pbi-embed-header"><div class="pbi-dot"></div><span class="pbi-label">Power BI Embedded — RFM Dashboard</span></div>
+            <div class="pbi-iframe-wrap">
+              <div class="pbi-placeholder-icon">👥</div>
+              <div class="pbi-placeholder-text">Paste your Power BI embed URL here in the source code.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HR -->
+    <div id="sub-powerbi-hr" class="sub-content">
+      <div class="pbi-project">
+        <div class="pbi-project-header">
+          <div>
+            <div class="project-category">Power BI · HR Analytics</div>
+            <div class="project-name" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:8px;">Workforce Attrition Dashboard</div>
+            <div class="project-desc">Interactive HR dashboard analyzing employee attrition patterns across departments, age groups, and tenure. Predictive indicators built using DAX measures.</div>
+            <div class="project-tools">
+              <span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">HR Data</span><span class="tool-tag">Power Query</span>
+            </div>
+          </div>
+          <button class="embed-btn" onclick="toggleEmbed('embed-hr')">▶ View Dashboard</button>
+        </div>
+        <div id="embed-hr" style="display:none;">
+          <div class="pbi-embed-wrap" style="margin-top:1rem;">
+            <div class="pbi-embed-header"><div class="pbi-dot"></div><span class="pbi-label">Power BI Embedded — HR Dashboard</span></div>
+            <div class="pbi-iframe-wrap">
+              <div class="pbi-placeholder-icon">👥</div>
+              <div class="pbi-placeholder-text">Paste your Power BI embed URL here in the source code.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finance -->
+    <div id="sub-powerbi-finance" class="sub-content">
+      <div class="pbi-project">
+        <div class="pbi-project-header">
+          <div>
+            <div class="project-category">Power BI · Finance</div>
+            <div class="project-name" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:8px;">P&amp;L Financial Reporting Dashboard</div>
+            <div class="project-desc">Monthly P&L, balance sheet, and cash flow dashboard with variance analysis, budget vs actual, and trend forecasting. Used by CFO for board presentations.</div>
+            <div class="project-tools">
+              <span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">Finance Models</span><span class="tool-tag">SQL Server</span>
+            </div>
+          </div>
+          <button class="embed-btn" onclick="toggleEmbed('embed-finance')">▶ View Dashboard</button>
+        </div>
+        <div id="embed-finance" style="display:none;">
+          <div class="pbi-embed-wrap" style="margin-top:1rem;">
+            <div class="pbi-embed-header"><div class="pbi-dot"></div><span class="pbi-label">Power BI Embedded — Finance Dashboard</span></div>
+            <div class="pbi-iframe-wrap">
+              <div class="pbi-placeholder-icon">💰</div>
+              <div class="pbi-placeholder-text">Paste your Power BI embed URL here in the source code.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- SQL ---- -->
+  <div id="tab-sql" class="tab-content">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('sql','optimization')">Query Optimization</button>
+      <button class="sub-tab" onclick="showSub('sql','etl')">ETL &amp; Data Pipelines</button>
+      <button class="sub-tab" onclick="showSub('sql','analysis')">Data Analysis</button>
+    </div>
+
+    <div id="sub-sql-optimization" class="sub-content active">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">⚡</div>Query Performance</div>
+          <div class="project-body">
+            <div class="project-category">SQL · Optimization</div>
+            <div class="project-name">Inventory Stored Procedure Rewrite</div>
+            <div class="project-desc">Analysed and rewrote 15 legacy stored procedures. Used execution plans, covering indexes, and CTEs to reduce average runtime from 8s to 0.4s — a 95% improvement.</div>
+            <div class="project-tools"><span class="tool-tag">T-SQL</span><span class="tool-tag">SQL Server</span><span class="tool-tag">Execution Plans</span><span class="tool-tag">Index Tuning</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">📈</div>Sales Reporting SQL</div>
+          <div class="project-body">
+            <div class="project-category">SQL · Optimization</div>
+            <div class="project-name">Daily Sales Summary Automation</div>
+            <div class="project-desc">Built a scheduled stored procedure generating daily sales summaries with window functions, partitioning by region, product, and salesperson.</div>
+            <div class="project-tools"><span class="tool-tag">T-SQL</span><span class="tool-tag">Window Functions</span><span class="tool-tag">SQL Agent</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sub-sql-etl" class="sub-content">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">🔄</div>ETL Pipeline</div>
+          <div class="project-body">
+            <div class="project-category">SQL · ETL</div>
+            <div class="project-name">Multi-Source Data Warehouse Build</div>
+            <div class="project-desc">Designed and implemented a star-schema data warehouse integrating ERP, CRM, and flat file sources via SSIS packages. Enabled cross-system analytics for the first time.</div>
+            <div class="project-tools"><span class="tool-tag">SSIS</span><span class="tool-tag">T-SQL</span><span class="tool-tag">Star Schema</span><span class="tool-tag">SSMS</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sub-sql-analysis" class="sub-content">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">🔍</div>SQL Analysis</div>
+          <div class="project-body">
+            <div class="project-category">SQL · Analysis</div>
+            <div class="project-name">Customer Lifetime Value Analysis</div>
+            <div class="project-desc">Pure SQL CLV analysis using recursive CTEs and window functions on 5 years of transaction history. Segmented 180,000 customers into 5 tiers.</div>
+            <div class="project-tools"><span class="tool-tag">T-SQL</span><span class="tool-tag">Recursive CTEs</span><span class="tool-tag">Window Functions</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- CRYSTAL REPORTS ---- -->
+  <div id="tab-crystal" class="tab-content">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('crystal','finance')">Finance Reports</button>
+      <button class="sub-tab" onclick="showSub('crystal','ops')">Operations</button>
+    </div>
+
+    <div id="sub-crystal-finance" class="sub-content active">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">💼</div>Finance Crystal</div>
+          <div class="project-body">
+            <div class="project-category">Crystal Reports · Finance</div>
+            <div class="project-name">Month-End Finance Pack (20 Reports)</div>
+            <div class="project-desc">Automated suite of 20 finance reports including P&L, balance sheet, aged debtor/creditor, and reconciliation. Integrated drill-down and dynamic date parameters.</div>
+            <div class="project-tools"><span class="tool-tag">Crystal Reports</span><span class="tool-tag">VB Formula</span><span class="tool-tag">SQL Stored Procs</span><span class="tool-tag">Sub-Reports</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">📑</div>Invoice Report</div>
+          <div class="project-body">
+            <div class="project-category">Crystal Reports · Finance</div>
+            <div class="project-name">Dynamic Invoice &amp; Statement Generator</div>
+            <div class="project-desc">Parameterised invoice template supporting multiple languages and currencies. Conditional formatting based on overdue status. PDF export automation via COM API.</div>
+            <div class="project-tools"><span class="tool-tag">Crystal Reports</span><span class="tool-tag">COM API</span><span class="tool-tag">Multi-language</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sub-crystal-ops" class="sub-content">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">🏭</div>Ops Report</div>
+          <div class="project-body">
+            <div class="project-category">Crystal Reports · Operations</div>
+            <div class="project-name">Production &amp; Stock Movement Report</div>
+            <div class="project-desc">Daily production summary with stock reconciliation across 5 warehouses. Color-coded thresholds for low-stock alerts. Automated email delivery via scheduled task.</div>
+            <div class="project-tools"><span class="tool-tag">Crystal Reports</span><span class="tool-tag">T-SQL</span><span class="tool-tag">Scheduled Tasks</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- PROBLEM SOLVING ---- -->
+  <div id="tab-problem" class="tab-content">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('problem','data')">Data Challenges</button>
+      <button class="sub-tab" onclick="showSub('problem','process')">Process Automation</button>
+    </div>
+
+    <div id="sub-problem-data" class="sub-content active">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">🧹</div>Data Quality</div>
+          <div class="project-body">
+            <div class="project-category">Problem Solving · Data Quality</div>
+            <div class="project-name">Data Quality Framework Implementation</div>
+            <div class="project-desc">Identified and resolved 200,000+ duplicate and inconsistent records across CRM and ERP. Built an automated daily data quality scorecard in Power BI showing issue trends.</div>
+            <div class="project-tools"><span class="tool-tag">SQL</span><span class="tool-tag">Power BI</span><span class="tool-tag">Python</span><span class="tool-tag">Data Profiling</span></div>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">🔗</div>Data Integration</div>
+          <div class="project-body">
+            <div class="project-category">Problem Solving · Integration</div>
+            <div class="project-name">Legacy System Data Migration</div>
+            <div class="project-desc">Migrated 10 years of transactional data from legacy FoxPro system to SQL Server with zero data loss. Designed mapping logic for 80+ table transformations.</div>
+            <div class="project-tools"><span class="tool-tag">T-SQL</span><span class="tool-tag">SSIS</span><span class="tool-tag">Data Mapping</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sub-problem-process" class="sub-content">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">⚙️</div>Automation</div>
+          <div class="project-body">
+            <div class="project-category">Problem Solving · Automation</div>
+            <div class="project-name">Report Distribution Automation</div>
+            <div class="project-desc">Automated 15 weekly reports that were previously generated manually. Used SQL Agent, Crystal Reports COM API, and SMTP to deliver reports to 50+ stakeholders automatically.</div>
+            <div class="project-tools"><span class="tool-tag">SQL Agent</span><span class="tool-tag">Crystal Reports COM</span><span class="tool-tag">SMTP</span><span class="tool-tag">VBScript</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- MANAGEMENT ---- -->
+  <div id="tab-management" class="tab-content">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('management','projects')">Project Management</button>
+      <button class="sub-tab" onclick="showSub('management','team')">Team &amp; Stakeholders</button>
+    </div>
+
+    <div id="sub-management-projects" class="sub-content active">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">🗺️</div>BI Rollout</div>
+          <div class="project-body">
+            <div class="project-category">Management · Project</div>
+            <div class="project-name">Enterprise BI Platform Rollout</div>
+            <div class="project-desc">Led the company-wide rollout of Power BI from pilot to 200+ users. Managed project timeline, user training, governance setup, and change management over 8 months.</div>
+            <div class="project-tools"><span class="tool-tag">Power BI</span><span class="tool-tag">Project Plan</span><span class="tool-tag">Change Management</span><span class="tool-tag">Training</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sub-management-team" class="sub-content">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="screenshot-placeholder"><div class="ph-icon">👥</div>Team Lead</div>
+          <div class="project-body">
+            <div class="project-category">Management · Team Leadership</div>
+            <div class="project-name">Analytics Team Development Program</div>
+            <div class="project-desc">Structured training and mentoring program for 3 junior analysts covering SQL fundamentals, Power BI, and data storytelling. Two analysts received promotions within 12 months.</div>
+            <div class="project-tools"><span class="tool-tag">Mentoring</span><span class="tool-tag">Knowledge Transfer</span><span class="tool-tag">Agile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="section">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Contact Details</h2>
+  <div class="section-divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:1rem;">
+        Open to new opportunities in Data Analytics and BI Development. Whether you have a project, a question, or just want to connect — feel free to reach out.
+      </p>
+
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:sihanmalinda@gmail.com">sihanmalinda@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+94 71 395 19 14 </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Colombo, Sri Lanka</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value"><a href="https://linkedin.com/in/sihanmalinda" target="_blank">linkedin.com/in/sihanmalinda</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🐙</div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value"><a href="https://github.com/sihanmalinda" target="_blank">github.com/sihanmalinda</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">Send a Message</div>
+      <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input type="text" id="contact-name" class="form-input" placeholder=""/>
+      </div>
+      <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" id="contact-email" class="form-input" placeholder=""/>
+      </div>
+      <div class="form-group">
+      <label class="form-label">Subject</label>
+      <input type="text" id="contact-subject" class="form-input" placeholder="Job opportunity / Project inquiry"/>
+     </div>
+      <div class="form-group">
+      <label class="form-label">Message</label>
+      <textarea id="contact-message" class="form-input" placeholder="Tell me about the opportunity or project..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleFormSubmit()">Send Message →</button>
+      </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <p>Built with ❤️ by <span>Sihan Gunathilake</span> · Lead Data Analyst &amp; BI Developer · Sri Lanka</p>
+  <p style="margin-top:6px; font-size:0.7rem;">© 2026 · All rights reserved</p>
+</footer>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="imgModal" onclick="closeModal()">
+  <button class="modal-close">✕</button>
+  <div class="modal-box">
+    <img id="modalImg" class="modal-img" src="" alt=""/>
+  </div>
+</div>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+/* --- Navbar scroll --- */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.nav-links a');
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  links.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+});
+
+/* --- Main tabs --- */
+function showMain(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* --- Sub tabs --- */
+function showSub(mainId, subId) {
+  const prefix = 'sub-' + mainId + '-';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach(el => el.classList.remove('active'));
+  const parentTab = document.getElementById('tab-' + mainId);
+  parentTab.querySelectorAll('.sub-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(prefix + subId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+/* --- Power BI embed toggle --- */
+function toggleEmbed(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+/* --- Image modal --- */
+function openModal(src) {
+  document.getElementById('modalImg').src = src;
+  document.getElementById('imgModal').classList.add('open');
+}
+function closeModal() { document.getElementById('imgModal').classList.remove('open'); }
+document.querySelectorAll('.project-screenshots img').forEach(img => {
+  img.addEventListener('click', () => openModal(img.src));
+});
+
+/* --- Contact form --- */
+function handleFormSubmit() {
+  const name = document.getElementById('contact-name').value.trim();
+  const email = document.getElementById('contact-email').value.trim();
+  const subject = document.getElementById('contact-subject').value.trim();
+  const message = document.getElementById('contact-message').value.trim();
+
+  if (!name || !email || !message) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+
+  const btn = document.querySelector('.form-submit');
+  const originalText = btn.textContent;
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  emailjs.send("service_pmnli1y", "contact_form", {
+    from_name: name,
+    from_email: email,
+    subject: subject,
+    message: message
+  }).then(() => {
+    btn.textContent = 'Message Sent ✓';
+    document.getElementById('contact-name').value = '';
+    document.getElementById('contact-email').value = '';
+    document.getElementById('contact-subject').value = '';
+    document.getElementById('contact-message').value = '';
+    setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 3000);
+  }, (err) => {
+    btn.textContent = 'Failed — try again';
+    btn.disabled = false;
+    console.error(err);
+  });
+}
+
+/* --- Scroll animations (simple IntersectionObserver) --- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = '1'; });
+}, { threshold: 0.1 });
+document.querySelectorAll('.timeline-card, .edu-card, .project-card, .contact-item').forEach(el => {
+  el.style.opacity = '0'; el.style.transition = 'opacity 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
