@@ -844,12 +844,14 @@ footer span { color: var(--accent); }
   <div id="tab-powerbi" class="tab-content">
     <!-- Sub tabs -->
     <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('powerbi','finance')">Finance</button>
+      <button class="sub-tab active" onclick="showSub('powerbi','Inventory')">Inventory</button>
       <button class="sub-tab active" onclick="showSub('powerbi','sales')">Sales Analytics</button>
       <button class="sub-tab" onclick="showSub('powerbi','hr')">HR Analytics</button>
-      <button class="sub-tab" onclick="showSub('powerbi','finance')">Finance</button>
+      
     </div>
 
-    <!-- Sales -->
+    <!-- Finance -->
     <div id="sub-powerbi-finance" class="sub-content active">
       <div class="pbi-project">
         <div class="pbi-project-header">
@@ -882,30 +884,38 @@ footer span { color: var(--accent); }
           <div style="width:100px;height:70px;border-radius:6px;background:linear-gradient(135deg,#1A2235,#0D1322);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-muted);flex-shrink:0;">📸</div>
         </div>
       </div>
-
-      <div class="pbi-project">
-        <div class="pbi-project-header">
-          <div>
-            <div class="project-category">Power BI · Sales Analytics</div>
-            <div class="project-name" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:8px;">Customer Segmentation &amp; RFM Analysis</div>
-            <div class="project-desc">RFM (Recency, Frequency, Monetary) customer segmentation model built in Power BI with calculated DAX tables. Identified top 20% of customers contributing 65% of revenue.</div>
-            <div class="project-tools">
-              <span class="tool-tag">Power BI</span><span class="tool-tag">DAX</span><span class="tool-tag">RFM Modeling</span><span class="tool-tag">Excel Source</span>
-            </div>
-          </div>
-          <button class="embed-btn" onclick="toggleEmbed('embed-rfm')">▶ View Dashboard</button>
+    <!-- Inventory -->
+<div id="sub-powerbi-Inventory" class="sub-content active">
+  <div class="pbi-project">
+    <div class="pbi-project-header">
+      <div>
+        <div class="project-category">Power BI · Inventory Analytics</div>
+        <div class="project-name" style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:8px;">Inventory Management Dashboard</div>
+        <div class="project-desc">An 11-page Power BI dashboard that turns stock, sales and purchasing data into clear inventory decisions. It covers stock valuation, ageing, excess and low stock, stock-outs, potential stock-out risk, ABC/FSN classification, reorder recommendations and an immediate action list. Every KPI is calculated as at a selected date, so past stock positions can be reviewed. Business rules such as cover days, ageing limits and classification cut-offs sit in a settings table, so they can be changed without editing DAX. Built on synthetic sample data for a fictional hardware retailer.</div>
+        <div class="project-tools">
+          <span class="tool-tag">Power BI Desktop</span><span class="tool-tag">DAX</span>
+          <span class="tool-tag">Power Query</span><span class="tool-tag">Data Modelling</span><span class="tool-tag">ABC / FSN Analysis</span>
         </div>
-        <div id="embed-rfm" style="display:none;">
-          <div class="pbi-embed-wrap" style="margin-top:1rem;">
-            <div class="pbi-embed-header"><div class="pbi-dot"></div><span class="pbi-label">Power BI Embedded — RFM Dashboard</span></div>
-            <div class="pbi-iframe-wrap">
-              <div class="pbi-placeholder-icon">👥</div>
-              <div class="pbi-placeholder-text">Paste your Power BI embed URL here in the source code.</div>
-            </div>
-          </div>
+      </div>
+      <button class="embed-btn" onclick="toggleEmbed('embed-inventory')">▶ View Dashboard</button>
+    </div>
+
+    <div id="embed-inventory" style="display:none;">
+      <div class="pbi-embed-wrap" style="margin-top:1rem;">
+        <div class="pbi-embed-header"><div class="pbi-dot"></div><span class="pbi-label">Inventory Dashboard</span></div>
+        <div class="pbi-iframe-wrap">
+          <!-- REPLACE src with your Inventory dashboard's Power BI embed URL -->
+          <iframe title="Inventory Dashboard - SM" width="1920" height="1080" src="https://app.powerbi.com/view?r=eyJrIjoiNjRlYTM5YmUtZDNmZC00YWY2LWE1ZTctZTVkNmE4ZjcwMzNlIiwidCI6ImFkZjFiMWZmLTRkMmUtNGIxMi04OGYyLThiNWRhNjhkNmZjNiIsImMiOjEwfQ%3D%3D" frameborder="0" allowFullScreen="true"></iframe>
         </div>
       </div>
     </div>
+
+    <div class="project-screenshots" style="margin-top:1rem;">
+      <div style="width:100px;height:70px;border-radius:6px;background:linear-gradient(135deg,#1A2235,#0D1322);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-muted);flex-shrink:0;">📸</div>
+      <div style="width:100px;height:70px;border-radius:6px;background:linear-gradient(135deg,#1A2235,#0D1322);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-muted);flex-shrink:0;">📸</div>
+      <div style="width:100px;height:70px;border-radius:6px;background:linear-gradient(135deg,#1A2235,#0D1322);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-muted);flex-shrink:0;">📸</div>
+    </div>
+
 
     <!-- HR -->
     <div id="sub-powerbi-hr" class="sub-content">
